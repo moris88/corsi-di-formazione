@@ -37,7 +37,15 @@ npm run build   # crea dist/ con HTML, CSS e JavaScript minimizzati
 npm start       # serve dist/ con Express su http://localhost:3000
 npm run serve   # build + start
 npm run lint    # controllo con Biome
+npm run review  # review con Claude delle modifiche non committate (risultato in REVIEW.MD)
 ```
+
+`npm run review` richiede `ANTHROPIC_API_KEY` nel file `.env` (o nell'ambiente). Opzioni: `npm run review -- --staged`, `-- --base main`, `-- --model <id>` (default `claude-haiku-5-5`, oppure `ANTHROPIC_REVIEW_MODEL`).
+
+## CI su GitHub
+
+- `.github/workflows/ci.yml` — a ogni pull request e push su `main`: `npm install`, audit (`high`), lint e build.
+- `.github/workflows/review.yml` — all'apertura di una pull request fa la review del diff con Claude e la pubblica come commento (nessun file `REVIEW.MD` creato). Richiede il secret `ANTHROPIC_API_KEY`; lo script viene preso dal branch di destinazione, quindi le modifiche a `scripts/review*.js` valgono dalle PR successive al loro merge. Conviene impostare un limite di spesa sulla chiave.
 
 Le pagine caricano i Markdown con `fetch()`: il sito va sempre aperto tramite un server, non con doppio clic sui file. Si modificano solo i file in `src/`; `dist/` è rigenerata a ogni build e non è versionata.
 

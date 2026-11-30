@@ -30,16 +30,21 @@ jobs:
         if: env.ANTHROPIC_API_KEY != ''
         with:
           node-version: "24"
-      # Lint, build, audit e test sono già eseguiti dal workflow CI: qui solo la review del diff.
+      # Lint, build e audit sono eseguiti dal workflow CI: qui solo la review del diff.
       # Lo script usa solo moduli di Node e fetch, quindi non serve installare le dipendenze.
-      - name: Review del diff
+      # Lo script è preso dal branch di destinazione, non dalla PR: una PR non può modificarlo
+      # per leggere ANTHROPIC_API_KEY. In CI stampa il report su stdout senza creare file.
+      - name: Review del diff e commento sulla pull request
         if: env.ANTHROPIC_API_KEY != ''
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: node scripts/review.js --skip-checks --base "origin/$BASE_REF"
-      - name: Commento sulla pull request
-        if: env.ANTHROPIC_API_KEY != ''
-        env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: gh pr comment "$PR_NUMBER" --body-file REVIEW.MD
+        run: |
+          mkdir -p "$RUNNER_TEMP/review"
+          git show "origin/$BASE_REF:scripts/review.js" > "$RUNNER_TEMP/review/review.js"
+          git show "origin/$BASE_REF:scripts/review-lib.js" > "$RUNNER_TEMP/review/review-lib.js"
+          report="$(node "$RUNNER_TEMP/review/review.js" --base "origin/$BASE_REF")"
+          if [ -n "$report" ]; then
+            printf '%s\n' "$report" | gh pr comment "$PR_NUMBER" --body-file -
+          fi

@@ -1,41 +1,40 @@
-import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import {
-  allChecksPassed,
-  buildDiffArgs,
-  CHECKS,
-  formatChecks,
-  parseArgs,
-  stripAnsi,
-} from './review-lib.js';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { buildDiffArgs, parseArgs } from './review-lib.js';
 
-// Esegue lint, build, audit e test con coverage, poi fa la review del diff con Claude.
-// Il risultato viene scritto in REVIEW.MD nella root del progetto. Uso:
-//   pnpm review                  diff di tutte le modifiche non ancora committate (HEAD → working tree)
-//   pnpm review --staged         solo le modifiche in staging
-//   pnpm review --base main      diff del branch corrente rispetto a main (main...HEAD)
-//   pnpm review --skip-checks    salta lint, build, audit e test (solo review del diff)
-//   pnpm review --model <id>     modello da usare (default: ANTHROPIC_REVIEW_MODEL o claude-sonnet-5-5)
-// La chiave va in .env: ANTHROPIC_API_KEY=sk-ant-... (opzionale: ANTHROPIC_BASE_URL)
+// Review del diff con Claude. Lint, build e audit non sono eseguiti qui: li esegue il workflow CI.
+// In locale il risultato viene scritto in REVIEW.MD nella root del progetto; in GitHub Actions
+// (GITHUB_ACTIONS=true) viene stampato su stdout, da dove il workflow lo pubblica come commento.
+// Uso:
+//   npm run review                     diff delle modifiche non committate (HEAD → working tree)
+//   npm run review -- --staged         solo le modifiche in staging
+//   npm run review -- --base main      diff del branch corrente rispetto a main (main...HEAD)
+//   npm run review -- --model <id>     modello (default: ANTHROPIC_REVIEW_MODEL o claude-haiku-5-5)
+// La chiave va in .env (se presente): ANTHROPIC_API_KEY=sk-ant-... (opzionale: ANTHROPIC_BASE_URL)
 
+if (existsSync('.env')) process.loadEnvFile('.env');
+
+const IN_CI = process.env.GITHUB_ACTIONS === 'true';
 const DEFAULT_MODEL = 'claude-haiku-5-5';
-// Come nell'app: chiamata diretta all'API con fetch, senza SDK.
+// Chiamata diretta all'API con fetch, senza SDK.
 const API_URL = `${(process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(/\/$/, '')}/v1/messages`;
 const API_VERSION = '2023-06-01';
 const MAX_TOKENS = 8000;
-const MAX_BUFFER = 64 * 1024 * 1024;
 const OUTPUT_FILE = 'REVIEW.MD';
 // Oltre questa soglia il diff viene troncato per non superare il contesto del modello.
 const MAX_DIFF_CHARS = 300_000;
 const CONTEXT_FILES = ['CLAUDE.md'];
 
+// I messaggi di avanzamento vanno su stderr: in CI stdout contiene solo il report.
+const log = (message) => console.error(message);
+
 const usage = () => {
   console.log(
-    'Uso: pnpm review [--staged | --base <ref>] [--model <id>]\n' +
+    'Uso: npm run review -- [--staged | --base <ref>] [--model <id>]\n' +
       '  (nessuna opzione)  tutte le modifiche non committate rispetto a HEAD\n' +
       '  --staged           solo le modifiche in staging\n' +
-      '  --skip-checks      salta lint, build, audit e test con coverage\n' +
-      '  --base <ref>       differenze del branch corrente rispetto a <ref>'
+      '  --base <ref>       differenze del branch corrente rispetto a <ref>\n' +
+      '  --model <id>       modello da usare'
   );
 };
 
@@ -52,9 +51,8 @@ const readContext = () =>
     .map((file) => `<file name="${file}">\n${readFileSync(file, 'utf8')}\n</file>`)
     .join('\n');
 
-const buildSystemPrompt = (context) => `You are a senior code reviewer for the SentAI repository.
+const buildSystemPrompt = (context) => `You are a senior code reviewer for a static Italian study website (vanilla HTML/CSS/JS built with Vite) that prepares users for Anthropic and GitHub certifications.
 Review the git diff provided by the user and reply in Italian, in Markdown.
-The user may also provide the results of automated checks (lint, build, audit, tests). If some failed, relate the failure to the diff when you can and suggest the fix; do not repeat checks that passed.
 
 Focus on, in order of importance:
 1. Bugs, regressions and edge cases introduced by the change.
@@ -125,36 +123,18 @@ const streamReview = async ({ apiKey, model, system, content }) => {
   return { text, stopReason };
 };
 
-// Esegue i controlli uno dopo l'altro, senza fermarsi al primo errore: il report li mostra tutti.
-const runChecks = () =>
-  CHECKS.map(({ name, command }) => {
-    console.log(`▶ ${command}`);
-    const start = Date.now();
-    // shell: true perché su Windows pnpm è un file .cmd.
-    const run = spawnSync(command, { shell: true, encoding: 'utf8', maxBuffer: MAX_BUFFER });
-    const seconds = (Date.now() - start) / 1000;
-    const ok = run.status === 0 && !run.error;
-    console.log(`${ok ? '✔' : '✖'} ${command} (${seconds.toFixed(1)}s)`);
-    return {
-      name,
-      command,
-      ok,
-      seconds,
-      output: stripAnsi(`${run.stdout ?? ''}${run.stderr ?? ''}`),
-      error: run.error?.message,
-    };
-  });
-
 const describeSource = ({ staged, base }) =>
   base ? `diff rispetto a ${base}` : staged ? 'modifiche in staging' : 'modifiche non committate';
 
 const main = async () => {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) return usage();
+  // Un report di una run precedente non deve sembrare quello nuovo se questa fallisce.
+  if (!IN_CI) rmSync(OUTPUT_FILE, { force: true });
 
   let diff = getDiff(options);
   if (!diff.trim()) {
-    console.log('Nessuna modifica da revisionare.');
+    log('Nessuna modifica da revisionare.');
     return;
   }
 
@@ -166,46 +146,41 @@ const main = async () => {
   let truncationNote = '';
   if (diff.length > MAX_DIFF_CHARS) {
     truncationNote = `Il diff è troppo grande (${diff.length} caratteri, il limite è ${MAX_DIFF_CHARS}): la review copre solo la prima parte delle modifiche. Fai commit più piccoli e lancia la review su diff più contenuti (per esempio con --staged dopo \`git add\` di pochi file, o --base su un branch piccolo).`;
-    console.warn(`Attenzione: ${truncationNote}`);
+    log(`Attenzione: ${truncationNote}`);
     diff = `${diff.slice(0, MAX_DIFF_CHARS)}\n[... diff troncato ...]`;
   }
 
-  const checks = options.skipChecks ? [] : runChecks();
-  const checksReport = formatChecks(checks);
-
   const untracked = options.base ? [] : getUntracked();
   if (untracked.length > 0) {
-    console.warn(
+    log(
       `Nota: ${untracked.length} file non tracciati non sono inclusi (usa "git add" per includerli):\n  ${untracked.join('\n  ')}\n`
     );
   }
 
   const model = options.model || process.env.ANTHROPIC_REVIEW_MODEL || DEFAULT_MODEL;
-  console.log(`>>> Review con ${model}...`);
+  log(`>>> Review con ${model}...`);
 
   const { text, stopReason } = await streamReview({
     apiKey,
     model,
     system: buildSystemPrompt(readContext()),
-    content: `${checks.length > 0 ? `<automated_checks>\n${checksReport}\n</automated_checks>\n` : ''}<diff>\n${diff}\n</diff>`,
+    content: `<diff>\n${diff}\n</diff>`,
   });
+  if (!text.trim()) throw new Error('Il modello non ha restituito alcun testo.');
 
   const header = `# Review del codice\n\n_${new Date().toLocaleString('it-IT')} · modello \`${model}\` · ${describeSource(options)}_\n\n`;
   const truncationSection = truncationNote ? `> ⚠️ ${truncationNote}\n\n` : '';
-  const checksSection = checks.length > 0 ? `## Controlli automatici\n\n${checksReport}\n\n` : '';
-  writeFileSync(
-    OUTPUT_FILE,
-    `${header}${truncationSection}${checksSection}${text.trim()}\n`,
-    'utf8'
-  );
-  console.log(`Review salvata in ${OUTPUT_FILE}`);
+  const report = `${header}${truncationSection}${text.trim()}\n`;
+
+  if (IN_CI) {
+    process.stdout.write(report);
+  } else {
+    writeFileSync(OUTPUT_FILE, report, 'utf8');
+    log(`Review salvata in ${OUTPUT_FILE}`);
+  }
 
   if (stopReason === 'max_tokens') {
-    console.warn('Attenzione: la risposta è stata interrotta per il limite di token.');
-  }
-  if (!allChecksPassed(checks)) {
-    console.error('Alcuni controlli sono falliti: vedi REVIEW.MD.');
-    process.exitCode = 1;
+    log('Attenzione: la risposta è stata interrotta per il limite di token.');
   }
 };
 

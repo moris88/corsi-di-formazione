@@ -19,7 +19,10 @@ npm run build      # vite build: src/ → dist/ minimizzata
 npm start          # Express su dist/ (http://localhost:3001, porta da PORT)
 npm run serve      # build + start
 npm run check      # Biome: lint + formattazione (npm run lint / npm run format per i singoli passi)
+npm run review     # review del diff con Claude (scripts/review.js) → REVIEW.MD (ignorato da git)
 ```
+
+**Review e CI**: `scripts/review.js` (parte pura in `review-lib.js`: argomenti e `git diff` con esclusioni) invia il diff e `CLAUDE.md` all'API Anthropic con `fetch`, senza SDK e senza eseguire controlli. Chiave da `.env` caricato se presente (`process.loadEnvFile`). In locale scrive `REVIEW.MD`; con `GITHUB_ACTIONS=true` stampa il report su stdout (log su stderr). `.github/workflows/ci.yml` esegue install, audit `high`, lint e build con npm; `.github/workflows/review.yml` all'apertura di una PR esegue lo script **preso dal branch di destinazione** (`git show origin/$BASE_REF:…`, così la PR non può leggere il secret) e pubblica il report con `gh pr comment`.
 
 **Build** (`vite.config.mjs`, root `src/`, uscita `dist/` non versionata): ogni `.html` di `src/` è un input. Vite raggruppa e minimizza CSS e gli script `type="module"` in `dist/assets/` con hash nel nome; immagini linkate dagli HTML finiscono anch'esse in `assets/`. Un plugin (`copy-static`) poi minimizza gli HTML con html-minifier-terser, copia con lo stesso percorso tutti gli altri file di `src/` (Markdown, PDF, immagini, banche quesiti: letti a runtime con `fetch()` o link, Vite non li vede) e minimizza con Terser `js/theme.js` e `server.mjs`. `publicDir` è disattivato: `src/assets/` (logo, icona, Markdown, PDF, banche quesiti) è copiata così com'è in `dist/assets/`, accanto a CSS e JS con hash generati da Vite; le immagini linkate dagli HTML tengono il nome originale (`assetFileNames`), così non compaiono doppie.
 - `src/js/theme.js` resta uno **script classico nel `<head>`** (deve applicare il tema prima del rendering): Vite avvisa che non lo può raggruppare, è voluto. Gli script delle pagine sono invece moduli ES (`type="module"`), quindi senza variabili globali condivise.

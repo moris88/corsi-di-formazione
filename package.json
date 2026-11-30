@@ -13,7 +13,7 @@
     "start": "node dist/server.mjs",
     "serve": "npm run build && npm start",
     "lint": "biome check",
-    "review": "node --env-file=.env scripts/review.js"
+    "review": "node scripts/review.js"
   },
   "dependencies": {
     "@vercel/speed-insights": "^2.1.0",
