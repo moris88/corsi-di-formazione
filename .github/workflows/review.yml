@@ -41,6 +41,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
+          # Finché lo script non è sul branch di destinazione (es. la PR che lo introduce) non c'è nulla da eseguire.
+          if ! git cat-file -e "origin/$BASE_REF:scripts/review.js" 2>/dev/null; then
+            echo "::warning::scripts/review.js non è ancora su $BASE_REF: review saltata."
+            exit 0
+          fi
           mkdir -p "$RUNNER_TEMP/review"
           git show "origin/$BASE_REF:scripts/review.js" > "$RUNNER_TEMP/review/review.js"
           git show "origin/$BASE_REF:scripts/review-lib.js" > "$RUNNER_TEMP/review/review-lib.js"
