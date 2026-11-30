@@ -13,7 +13,8 @@ export const documents = [
     title: "Cosa è cambiato nella guida",
     group: "Orientamento",
     path: "../../assets/ccdvf/guide/novita-versione.md",
-    description: "Differenze tra la guida precedente e quella in vigore dal 7 dicembre 2026: domande, pesi e competenze.",
+    description:
+      "Differenze tra la guida precedente e quella in vigore dal 7 dicembre 2026: domande, pesi e competenze.",
     index: "NEW",
   },
   {

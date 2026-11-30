@@ -99,7 +99,7 @@ function banner(env) {
   };
 }
 
-const pages =(await files(root)).filter((file) => extname(file) === ".html");
+const pages = (await files(root)).filter((file) => extname(file) === ".html");
 
 export default defineConfig(({ mode }) => ({
   root,

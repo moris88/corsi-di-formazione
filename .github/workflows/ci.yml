@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - "**"
+    types: [opened, synchronize, reopened]
+  push:
+    branches:
+      - "main"
+permissions: {}
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+      - name: Install dependencies
+        run: npm install
+      - name: Audit
+        run: npm audit --audit-level high
+      - name: Lint
+        run: npm run lint
+      - name: Build Web
+        run: npm run build

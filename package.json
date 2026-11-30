@@ -12,7 +12,8 @@
     "build": "vite build",
     "start": "node dist/server.mjs",
     "serve": "npm run build && npm start",
-    "lint": "biome check"
+    "lint": "biome check",
+    "review": "node scripts/review.js"
   },
   "dependencies": {
     "@vercel/speed-insights": "^2.1.0",
