@@ -5,7 +5,6 @@ export const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 
 export const state = {
   pool: [],
-  loadedTests: [],
   loadError: "",
   count: 10,
   excludedScenarios: new Set(),

@@ -1,18 +1,19 @@
 // Gestione degli eventi della pagina: azioni dei pulsanti, risposte, note, selezione del test e tastiera
 import { confirmDialog } from "../../dialog.js";
 import { playDemonGate } from "./demonGate.js";
+import { playScenarioDraw } from "./drawAnimation.js";
 import { confirmFinish } from "./exam.js";
 import { requestFullscreen } from "./focus.js";
 import { playInfernoIntro, playLaunch } from "./launch.js";
+import { openLevelsDialog } from "./levelsDialog.js";
 import { renderExam } from "./render/exam.js";
 import { renderExamGuide } from "./render/guide.js";
 import { renderIntro, renderStatsScreen } from "./render/intro.js";
 import { printResults } from "./render/printSummary.js";
 import { renderResults } from "./render/results.js";
-import { loadPreset, setSource } from "./source.js";
-import { announce, app, BUILTIN_TESTS, state, timedMode } from "./state.js";
+import { chooseDifficulty } from "./source.js";
+import { announce, app, state, timedMode } from "./state.js";
 import { saveExam, saveHistory } from "./storage.js";
-import { openToolsDialog } from "./toolsDialog.js";
 
 export function initAppEvents() {
   app.addEventListener("click", async (event) => {
@@ -20,8 +21,8 @@ export function initAppEvents() {
     if (!control) return;
     const action = control.dataset.action;
     const { exam } = state;
-    if (action === "open-tools") {
-      openToolsDialog();
+    if (action === "open-levels") {
+      openLevelsDialog();
     } else if (action === "clear-history") {
       const ok = await confirmDialog({
         title: "Cancellare lo storico?",
@@ -66,8 +67,10 @@ export function initAppEvents() {
       if (!ok) return;
       // Il tutto schermo va chiesto dentro un gesto dell'utente: il clic su "Inizia ora" lo è ancora
       requestFullscreen();
-      if (state.testDifficulty === "inferno") playDemonGate(playLaunch);
-      else playLaunch();
+      // Prima si sorteggiano gli scenari, poi parte la preparazione della prova
+      const startLaunch = () => playScenarioDraw(playLaunch);
+      if (state.testDifficulty === "inferno") playDemonGate(startLaunch);
+      else startLaunch();
     } else if (action === "go" && exam) {
       exam.index = Number(control.dataset.index);
       saveExam();
@@ -103,16 +106,9 @@ export function initAppEvents() {
   });
 
   app.addEventListener("change", async (event) => {
-    if (event.target.matches("#preset-test")) {
-      const imported = state.importedTests.find((test) => test.file === event.target.value);
-      if (imported) {
-        state.selectedPreset = imported.file;
-        setSource(imported.raw, imported.name);
-      } else if (event.target.value) {
-        if (/inferno/i.test(BUILTIN_TESTS.find((test) => test.file === event.target.value)?.label || ""))
-          playInfernoIntro();
-        loadPreset(event.target.value);
-      }
+    if (event.target.matches("#difficulty-select")) {
+      if (event.target.value === "inferno") playInfernoIntro();
+      chooseDifficulty(event.target.value);
       return;
     }
     if (event.target.matches('input[name="answer"]') && state.exam) {

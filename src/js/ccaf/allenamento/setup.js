@@ -1,6 +1,6 @@
 import { bankLoaderHtml } from "../../loader.js";
 import { escapeHtml } from "../../utils.js";
-import { difficultyPool, filteredPool, scenarios, testsIn } from "./banks.js";
+import { difficultyPool, filteredPool, scenarios } from "./banks.js";
 import { DIFFICULTIES, DIFFICULTY_LABELS, MAX_QUESTIONS, PRESETS } from "./constants.js";
 import { app, reducedMotion, state } from "./state.js";
 import { formatMinutes } from "./timer.js";
@@ -40,7 +40,7 @@ export function renderSetup() {
       <p class="intro-copy">${marathon ? "Maratona: 2 min a domanda, senza fine." : timedMode ? `Con tempo: ${formatMinutes(minutesPerQuestion)} a domanda.` : "Senza tempo."} Ogni risposta viene subito segnata come corretta o errata.</p>
       <div class="stats" aria-label="Banche disponibili">
         <div class="stat"><strong>${pool.length}</strong><span>Domande totali</span></div>
-        <div class="stat"><strong>${state.loadedTests.length}</strong><span>Test caricati</span></div>
+        <div class="stat"><strong>${scenarios().length}</strong><span>Scenari</span></div>
         <div class="stat"><strong id="time-stat">${marathon ? "2 min" : timedMode ? formatMinutes(minutesPerQuestion * value) : "∞"}</strong><span>${marathon ? "A domanda" : "Tempo"}</span></div>
       </div>
     </div>
@@ -70,11 +70,7 @@ export function renderSetup() {
     </div>
     <div class="train-card" ${marathon ? "hidden" : ""}>
       <h2>Quante domande?</h2>
-      <p class="hint">Pescate a caso da ${difficultyChoice === "casuale" ? "tutti i test" : `i test ${DIFFICULTY_LABELS[difficultyChoice].toLowerCase()}`} (${testsIn(
-        difficultyPool(),
-      )
-        .map((n) => `T${n}`)
-        .join(", ")}), senza ripetizioni.</p>
+      <p class="hint">Pescate a caso ${difficultyChoice === "casuale" ? "da tutte le difficoltà" : `dal livello ${DIFFICULTY_LABELS[difficultyChoice].toLowerCase()}`} (${difficultyPool().length} domande), senza ripetizioni.</p>
       <div class="count-row" role="group" aria-label="Numero di domande">
         ${PRESETS.filter((p) => p <= available)
           .map(

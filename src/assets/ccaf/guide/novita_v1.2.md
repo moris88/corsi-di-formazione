@@ -35,8 +35,7 @@
 - **Appunti D2 e D3**: nuove sezioni sugli strumenti trasversali e su `REVIEW.md`.
 - **Test d'ingresso**: 30 domande sul pre-corso per decidere se passare direttamente ai domini.
 - **Guida in italiano**: il PDF è una traduzione non ufficiale della v1.2.
-
-## Da fare
-
-- Allineare le banche quesiti alla v1.2 e valutare le 12 domande della sezione 9.
-- Rimuovere o ridurre le domande sugli argomenti fuori ambito.
+- **Simulazione per difficoltà**: scegli il livello (facile, medio, difficile, avanzato, inferno) e la prova pesca a caso 4 scenari su 6, con 15 domande per scenario: 60 domande in tutto, in ordine casuale. Prima della prima domanda vedi scenari scelti e caratteristiche delle domande estratte. Il livello scelto viene ricordato alla visita successiva.
+- **Domande in un unico file**: tutte le domande sulla v1.2 sono raccolte in un solo Markdown, diviso per difficoltà (facile, medio, difficile, avanzato, inferno). Simulazione e allenamento pescano da lì.
+- **Allenamento**: pesca dallo stesso file unico. Le risposte date prima del cambio restano nello storico, con l'indicazione del vecchio test.
+- **Legenda dei livelli**: nella simulazione l'icona "i" spiega i cinque livelli di difficoltà.

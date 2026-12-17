@@ -4,9 +4,11 @@ import { applyStatsBars, renderStats } from "../../simulazione-stats.js";
 import { setFocusMode } from "../focus.js";
 import {
   app,
-  BUILTIN_TESTS,
   DEFAULT_DURATION_MINUTES,
+  DIFFICULTY_LEVELS,
   DIFFICULTY_NAMES,
+  EXAM_SIZE,
+  SCENARIOS_PER_EXAM,
   state,
   timedMode,
   topStatus,
@@ -45,15 +47,13 @@ export function renderStatsScreen() {
 
 function difficultyBadge() {
   if (!state.sourceReady) return "—";
-  const level = state.importedTests.some((test) => test.file === state.selectedPreset)
-    ? "custom"
-    : state.testDifficulty;
+  const level = state.testDifficulty;
   const name = DIFFICULTY_NAMES[level] || "Custom";
   return `<span class="difficulty-tag" data-level="${DIFFICULTY_NAMES[level] ? level : "custom"}">${name}</span>`;
 }
 
 export function renderIntro() {
-  const { sourceReady, sourceError, questionBank, testDurationMinutes, testDifficulty, selectedPreset } = state;
+  const { sourceReady, sourceError, testDurationMinutes, testDifficulty } = state;
   setFocusMode(false);
   if (topStatus) topStatus.textContent = "Simulazione d’esame";
   app.innerHTML = `
@@ -64,7 +64,7 @@ export function renderIntro() {
       <h1 id="page-title">Simulazione<br><span>d’esame</span></h1>
       <p class="intro-copy">${escapeHtml(state.testTitle)} · una prova di preparazione con quesiti a scelta multipla.</p>
       <div class="stats" aria-label="Riepilogo della prova">
-        <div class="stat"><strong>${sourceReady ? questionBank.length : "—"}</strong><span>Domande</span></div>
+        <div class="stat"><strong>${sourceReady ? EXAM_SIZE : "—"}</strong><span>Domande</span></div>
         <div class="stat"><strong>${timedMode ? `${sourceReady ? testDurationMinutes : DEFAULT_DURATION_MINUTES}′` : "∞"}</strong><span>Tempo disponibile</span></div>
         <div class="stat"><strong>4</strong><span>Opzioni per quesito</span></div>
       </div>
@@ -77,7 +77,8 @@ export function renderIntro() {
       <h2 class="panel-title">Condizioni d’esame</h2>
       <ul class="exam-facts">
         <li><span>Durata</span><strong>${timedMode ? `${sourceReady ? testDurationMinutes : DEFAULT_DURATION_MINUTES} minuti` : "Senza limite"}</strong></li>
-        <li><span>Quesiti</span><strong>${sourceReady ? questionBank.length : "—"}, ordine casuale</strong></li>
+        <li><span>Quesiti</span><strong>${sourceReady ? EXAM_SIZE : "—"}, ordine casuale</strong></li>
+        <li><span>Scenari</span><strong>${SCENARIOS_PER_EXAM} su 6, estratti all’avvio</strong></li>
         <li><span>Risposte</span><strong>Una scelta per domanda</strong></li>
         <li><span>Correzione</span><strong>Al termine della prova</strong></li>
         <li><span>Difficoltà</span><strong>${difficultyBadge()}</strong></li>
@@ -88,17 +89,12 @@ export function renderIntro() {
       </div>
       ${sourceError ? `<p class="source-error">${escapeHtml(sourceError)}</p>` : ""}
       <div class="source-actions">
-        <label class="preset-select-label"><span>Test nel workspace</span><select id="preset-test" aria-label="Seleziona un test già presente nel workspace">${[
-          ...BUILTIN_TESTS,
-          ...state.importedTests,
-        ]
-          .map(
-            (test) =>
-              `<option value="${escapeHtml(test.file)}" ${selectedPreset === test.file ? "selected" : ""}>${escapeHtml(test.label)}</option>`,
-          )
-          .join("")}</select></label>
-        <button class="settings-button" type="button" data-action="open-tools" aria-label="Importa, esporta e formato dei test" title="Importa, esporta e formato dei test">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <label class="preset-select-label"><span>Difficoltà</span><select id="difficulty-select" aria-label="Seleziona la difficoltà della prova">${DIFFICULTY_LEVELS.map(
+          (level) =>
+            `<option value="${level}" ${state.difficulty === level ? "selected" : ""}>${DIFFICULTY_NAMES[level]}</option>`,
+        ).join("")}</select></label>
+        <button class="settings-button" type="button" data-action="open-levels" aria-label="Spiegazione dei livelli di difficoltà" title="Spiegazione dei livelli di difficoltà">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
         </button>
       </div>
       ${renderHistory()}

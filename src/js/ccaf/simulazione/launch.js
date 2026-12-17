@@ -2,7 +2,7 @@
 import { escapeHtml } from "../../utils.js";
 import { beginExam } from "./exam.js";
 import { setFocusMode } from "./focus.js";
-import { announce, state, timedMode } from "./state.js";
+import { announce, EXAM_SIZE, state, timedMode } from "./state.js";
 
 // Animazione a schermo intero quando si sceglie un test di livello "inferno"; clic o Esc la chiudono
 export function playInfernoIntro() {
@@ -38,7 +38,7 @@ export function playLaunch() {
   state.launching = true;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const steps = [
-    `Mescolo le ${state.questionBank.length} domande`,
+    `Mescolo le ${EXAM_SIZE} domande`,
     "Ordino le risposte a caso",
     timedMode ? `Avvio il timer: ${state.testDurationMinutes} minuti` : "Prova senza limite di tempo",
     "Pronti: buona fortuna!",

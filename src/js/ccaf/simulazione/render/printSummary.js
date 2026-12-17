@@ -12,9 +12,7 @@ export function renderPrintSummary(counts, estimate, percentage, passed) {
   const when = (time) => new Date(time).toLocaleString("it-IT", { dateStyle: "long", timeStyle: "short" });
   const used =
     completedExam.finishedAt && completedExam.startedAt ? completedExam.finishedAt - completedExam.startedAt : 0;
-  const level = state.importedTests.some((test) => test.file === state.selectedPreset)
-    ? "Custom (test importato)"
-    : DIFFICULTY_NAMES[state.testDifficulty] || "Non indicata";
+  const level = DIFFICULTY_NAMES[state.testDifficulty] || "Non indicata";
   const rows = [
     ["Test", state.testTitle],
     ["Difficoltà", level],
