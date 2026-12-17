@@ -1,4 +1,4 @@
-// Home CCA-F: mostra a rotazione, ogni 15 secondi, una "regola d'oro" casuale presa dalle trappole d'esame
+// Home CCAR-F: mostra a rotazione, ogni 15 secondi, una "regola d'oro" casuale presa dalle trappole d'esame
 const INTERVAL = 15000;
 const DOMAINS = [1, 2, 3, 4, 5];
 const box = document.querySelector(".home-quote");

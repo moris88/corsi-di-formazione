@@ -1,6 +1,6 @@
 # Claude API, Claude Code e Agent SDK: quale usare e quando
 
-> Appunti per la certificazione CCA-F (tutti i domini). Spiegano la differenza tra i tre modi di costruire con Claude, cosa ti dà ciascuno "gratis" e cosa devi fare tu, e come riconoscere nelle domande d'esame quale strumento è in gioco.
+> Appunti per la certificazione CCAR-F (tutti i domini). Spiegano la differenza tra i tre modi di costruire con Claude, cosa ti dà ciascuno "gratis" e cosa devi fare tu, e come riconoscere nelle domande d'esame quale strumento è in gioco.
 >
 > ⚠️ Nomi di pacchetti, flag e opzioni possono cambiare tra versioni. Per i dettagli aggiornati fa fede la documentazione ufficiale: **docs.claude.com → API**, **Claude Code** e **Agent SDK**.
 

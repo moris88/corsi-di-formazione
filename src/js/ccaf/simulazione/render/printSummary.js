@@ -54,7 +54,7 @@ export function printResults() {
   // Il titolo della pagina diventa il nome proposto per il PDF
   const title = document.title;
   const day = new Date(state.completedExam.finishedAt || Date.now()).toISOString().slice(0, 10);
-  document.title = `Risultato simulazione CCA-F - ${state.testTitle} - ${day}`;
+  document.title = `Risultato simulazione CCAR-F - ${state.testTitle} - ${day}`;
   // Il PDF va sempre in tema chiaro, anche se a schermo è attivo quello scuro
   const root = document.documentElement;
   const theme = root.dataset.theme;

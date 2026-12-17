@@ -1,6 +1,6 @@
 # Sessioni, resume, fork e contesto dei subagent
 
-> Appunti per la certificazione CCA-F (Domini 1 e 5). Spiegano come **riprendere**, **biforcare** e **isolare** il lavoro di Claude, e cosa **vede davvero** un subagent.
+> Appunti per la certificazione CCAR-F (Domini 1 e 5). Spiegano come **riprendere**, **biforcare** e **isolare** il lavoro di Claude, e cosa **vede davvero** un subagent.
 >
 > ⚠️ Flag e nomi delle opzioni possono cambiare tra versioni. Per i dettagli aggiornati fa fede la documentazione ufficiale: **docs.claude.com → Claude Code** e **Agent SDK → Sessions**.
 

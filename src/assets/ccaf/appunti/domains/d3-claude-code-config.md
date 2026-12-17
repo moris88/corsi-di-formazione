@@ -696,6 +696,10 @@ for result in batch_results:
 resubmit_batch = [r for r in original_requests if r.custom_id in failed_ids]
 ```
 
+### REVIEW.md: istruzioni solo per la revisione
+
+`REVIEW.md` nella radice del repository contiene istruzioni che Claude applica **solo** quando esegue una revisione (ad esempio una code review in CI). Non sostituisce CLAUDE.md, che vale per ogni sessione: serve a tarare cosa segnalare e cosa ignorare nelle review (es. "segnala solo bug e problemi di sicurezza; ignora lo stile locale"). Le regole di revisione vanno lì, non in CLAUDE.md, per non appesantire il contesto delle altre attività.
+
 ### Isolamento del contesto di sessione per le revisioni
 
 **Problema:** la stessa sessione Claude che ha scritto il codice è meno efficace nel revisionarlo, perché conserva il contesto del ragionamento (sa già «perché» ha preso ogni decisione ed è quindi meno incline a metterla in discussione).

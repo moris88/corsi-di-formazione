@@ -14,6 +14,7 @@ import {
   tocEmptyNode,
   tocNode,
 } from "./dom.js";
+import { entranceTestCallout } from "./entranceTest.js";
 import { renderMarkdown } from "./markdown.js";
 import { highlightContent, renderCatalog } from "./search.js";
 import { state } from "./state.js";
@@ -57,9 +58,10 @@ export async function loadDocument(id, options = {}) {
       item.slidesPdf &&
         `<a href="${escapeHtml(encodeURI(item.slidesPdf))}" target="_blank" rel="noopener" class="pdf-download">Presentazione</a>`,
     ].filter(Boolean);
-    contentNode.innerHTML = pdfLinks.length
-      ? `<p class="pdf-links">${pdfLinks.join("")}</p>${rendered.html}`
-      : rendered.html;
+    const entranceTest = item.id === "guide" ? entranceTestCallout() : "";
+    contentNode.innerHTML =
+      entranceTest +
+      (pdfLinks.length ? `<p class="pdf-links">${pdfLinks.join("")}</p>${rendered.html}` : rendered.html);
     state.renderedHeadings = rendered.headings;
     statusNode.hidden = true;
     contentNode.hidden = false;

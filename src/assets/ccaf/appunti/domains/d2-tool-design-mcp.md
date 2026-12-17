@@ -175,6 +175,17 @@ Fai così:
 
 Questa è la risposta prevista dall'esame e il principio di fondo (un agente, un compito mirato) resta valido. È utile conoscere anche i dati più recenti riportati nella documentazione Anthropic.
 
+### Strumenti trasversali con ambito ristretto
+
+Quando un agente ha un bisogno frequente che non appartiene al suo ruolo, invece di dargli l'intero set di strumenti del coordinatore conviene esporgli **un solo strumento trasversale**, con un contratto stretto. Esempio: il subagente di sintesi deve verificare date, nomi e statistiche. Le verifiche semplici sono la gran parte: gli si dà `verify_fact` (ricerca puntuale con risposta strutturata), mentre le verifiche complesse continuano a passare dal coordinatore e dal subagente di ricerca.
+
+```txt
+Sintesi: propri strumenti + verify_fact (solo verifiche semplici)
+Coordinatore: Agent, più il subagente di ricerca per le verifiche complesse
+```
+
+Non dare al subagente di sintesi tutti gli strumenti di ricerca: violerebbe la separazione dei ruoli e reintrodurrebbe il problema degli strumenti in eccesso. Il criterio è il minimo privilegio.
+
 ### Oltre la guida d'esame: ricerca degli strumenti
 
 Le indicazioni attualmente pubblicate da Anthropic affermano che **l'accuratezza nella selezione degli strumenti peggiora quando un agente ha a disposizione più o meno 30–50 strumenti** e che una tipica configurazione MCP con più server (GitHub, Slack, Sentry, Grafana, Splunk) consuma circa 55.000 token di contesto nelle definizioni degli strumenti prima ancora di iniziare il lavoro. La soluzione non consiste più soltanto nel «suddividere il lavoro tra subagenti»: si usa lo **strumento di ricerca degli strumenti**, disponibile in versione stabile su Claude API.

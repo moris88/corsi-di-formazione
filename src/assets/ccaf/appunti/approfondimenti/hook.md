@@ -1,6 +1,6 @@
 # Hook: controllo deterministico in Claude Code e nell'Agent SDK
 
-> Appunti per la certificazione CCA-F (Domini 1 e 3). Spiegano **cosa sono gli hook**, **quando usarli al posto del prompt** e **come funzionano** in Claude Code e nell'Agent SDK.
+> Appunti per la certificazione CCAR-F (Domini 1 e 3). Spiegano **cosa sono gli hook**, **quando usarli al posto del prompt** e **come funzionano** in Claude Code e nell'Agent SDK.
 >
 > ⚠️ Gli hook evolvono rapidamente. Per l'elenco aggiornato di eventi e campi fa fede la documentazione ufficiale: **docs.claude.com → Claude Code → Hooks** e **Agent SDK → Hooks**.
 

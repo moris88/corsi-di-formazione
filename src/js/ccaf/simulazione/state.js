@@ -83,7 +83,7 @@ export const state = {
   // Test importati dall'utente in questa sessione della pagina: compaiono nel select come "Test importato n.X"
   importedTests: [],
   questionBank: [],
-  testTitle: "Simulazione CCA-F",
+  testTitle: "Simulazione CCAR-F",
   testDurationMinutes: DEFAULT_DURATION_MINUTES,
   testDifficulty: "",
   // Testo e nome della banca caricata: salvati nella sessione se è un test importato, per poterla riprendere

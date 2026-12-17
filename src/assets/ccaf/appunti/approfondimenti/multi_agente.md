@@ -1,6 +1,6 @@
 # Sistemi multi-agente: coordinatore e subagent
 
-> Appunti per la certificazione CCA-F (Domini 1 e 5, scenario *Multi-Agent Research System*). Spiegano come si progetta, si delega, si gestiscono errori e qualità in un sistema con un **coordinatore** e più **subagent**.
+> Appunti per la certificazione CCAR-F (Domini 1 e 5, scenario *Multi-Agent Research System*). Spiegano come si progetta, si delega, si gestiscono errori e qualità in un sistema con un **coordinatore** e più **subagent**.
 >
 > ⚠️ Flag e nomi delle opzioni possono cambiare tra versioni. Per i dettagli aggiornati fa fede la documentazione ufficiale: **docs.claude.com → Agent SDK → Subagents** e **Claude Code → Subagents**.
 

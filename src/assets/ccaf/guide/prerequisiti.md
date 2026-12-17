@@ -260,7 +260,7 @@ Termini collegati:
 
 - **Token** (di accesso): simile a una chiave, ma di solito ha una **scadenza** e permessi limitati. Attenzione: non va confuso con i token di testo di un modello linguistico.
 - **Bearer token**: un token inviato nell'header `Authorization: Bearer <token>`; "bearer" significa che chiunque lo possieda può usarlo.
-- **OAuth**: un sistema in cui l'utente concede a un'applicazione l'accesso ai propri dati (per esempio "consenti a questa app di leggere il tuo calendario") senza consegnarle la password. L'applicazione riceve un token con permessi limitati e revocabili. Molti server MCP remoti usano OAuth.
+- **OAuth**: un sistema in cui l'utente concede a un'applicazione l'accesso ai propri dati (per esempio "consenti a questa app di leggere il tuo calendario") senza consegnarle la password. L'applicazione riceve un token con permessi limitati e revocabili. Molti server MCP remoti usano OAuth; per l'esame basta sapere che esiste, senza entrare nei dettagli del protocollo.
 
 ### Rate limit, timeout, retry e backoff (D2, D5)
 
@@ -269,6 +269,8 @@ Termini collegati:
 - **Retry**: ripetere automaticamente una richiesta fallita. Ha senso solo per errori temporanei.
 - **Backoff esponenziale**: tra un retry e l'altro si aspetta sempre di più (1 s, 2 s, 4 s…) per non sovraccaricare il servizio.
 - **Latenza**: il tempo che passa tra la richiesta e la risposta.
+
+**Errori strutturati (D2).** Uno strumento che fallisce non deve restituire un generico "operazione fallita". Gli servono l'indicazione `isError` (l'esito è un errore), la `errorCategory` (transitorio, di validazione, di permesso o di regola di business) e `isRetryable`, che dice se ripetere ha senso. Così l'agente non ripete a vuoto un errore di validazione e non rinuncia a un timeout.
 
 ### Idempotenza (D2, D5)
 
@@ -321,7 +323,7 @@ Negli scenari d'esame un webhook è spesso il "grilletto" che fa partire un agen
 
 ### Streaming (D5)
 
-Lo **streaming** è ricevere una risposta a pezzi, mentre viene generata, invece di aspettarla tutta. Con Claude si usa per mostrare il testo all'utente man mano che arriva: la risposta non è più veloce, ma l'utente vede subito qualcosa.
+Lo **streaming** riceve la risposta a pezzi mentre viene generata. Non è un argomento dell'esame: basta sapere che esiste.
 
 ### Sincrono, asincrono e batch (D4, D5)
 
@@ -369,6 +371,8 @@ Ogni programma da riga di comando ha tre "canali":
 - **stderr** (standard error): dove scrive messaggi di errore.
 
 Quando termina, restituisce un **exit code**: `0` significa successo, un valore diverso da zero significa errore. Gli **hook** di Claude Code funzionano così: ricevono un JSON su stdin e comunicano l'esito con l'exit code (per esempio, un certo codice blocca l'azione) e con quello che scrivono su stdout/stderr.
+
+Gli hook si collegano a momenti precisi del ciclo. **PreToolUse** riceve la chiamata prima che venga eseguita: può bloccarla (per esempio un rimborso sopra soglia), e la regola è applicata dal codice, non affidata al prompt. **PostToolUse** riceve il risultato dopo l'esecuzione e può normalizzarlo (date, codici di stato) prima che Claude lo legga.
 
 ### Pipe e redirect (D3)
 
@@ -473,6 +477,8 @@ I concetti chiave:
 - **worktree**: una seconda cartella di lavoro collegata allo stesso repository, su un altro branch. Permette di far lavorare più sessioni (o più agenti) in parallelo senza che si disturbino.
 
 Nel D3 è importante capire **cosa finisce nel repository** e quindi è condiviso con tutto il team (`.claude/settings.json`, il `CLAUDE.md` di progetto, i comandi in `.claude/commands/`, il file `.mcp.json`) e **cosa resta solo sulla tua macchina** (`settings.local.json`, le impostazioni in `~/.claude/`). Una regola che deve valere per tutti va messa nei file condivisi; una preferenza personale no.
+
+**Skill e regole per percorso (D3).** Una skill è una cartella con un file `SKILL.md`, il cui frontmatter (le righe YAML tra due `---`) ne configura il comportamento. Opzioni utili: `context: fork` esegue la skill in un contesto separato, così il suo output verboso non riempie la conversazione principale; `allowed-tools` limita gli strumenti usabili durante la skill; `argument-hint` suggerisce il parametro atteso quando la skill viene invocata senza argomenti. Le regole in `.claude/rules/` possono avere un campo `paths:` con glob (per esempio `**/*.test.tsx`): si caricano solo quando si modificano file che corrispondono, anche se sparsi in più cartelle.
 
 ### GitHub (D3)
 
@@ -732,7 +738,7 @@ Negli scenari d'esame il database è spesso il "sistema backend" (il gestionale 
 
 ### Cache (D5)
 
-Una **cache** è una copia temporanea di dati usati spesso, per non doverli ricalcolare o riscaricare. Il **prompt caching** di Claude applica questa idea alla parte iniziale e ripetuta di un prompt: riduce costi e latenza.
+Una **cache** è una copia temporanea di dati usati spesso, per non doverli ricalcolare o riscaricare. Il **prompt caching** applica questa idea alla parte iniziale e ripetuta di un prompt. Per l'esame basta saperne l'esistenza: i dettagli di implementazione non sono oggetto di domande.
 
 ### Log e audit trail (D5)
 
@@ -763,7 +769,7 @@ Perché conta per l'esame: negli scenari di **estrazione dati** da documenti, un
 1. il **testo di partenza** era già sbagliato (errore dell'OCR): nessun prompt migliore lo correggerà;
 2. il **modello** ha estratto male da un testo corretto: qui aiutano istruzioni, esempi e validazione.
 
-Claude può anche leggere direttamente **immagini e PDF** (capacità di visione), senza un passaggio OCR separato, e in questo modo vede anche impaginazione e tabelle. In ogni caso, i dati estratti da documenti di bassa qualità vanno **validati** (somme che tornano, formati corretti) e, se incerti, passati a una persona.
+La lettura diretta di immagini e PDF da parte di Claude (visione) è fuori scope nella guida v1.2: per l'esame conta il ragionamento sull'affidabilità dei dati estratti. In ogni caso, i dati estratti da documenti di bassa qualità vanno **validati** (somme che tornano, formati corretti) e, se incerti, passati a una persona.
 
 ### PDF e documenti non strutturati (D4, D5)
 
@@ -817,6 +823,8 @@ Cosa succede in pratica:
 
 Un riassunto, però, perde i dettagli esatti: numeri, date e identificativi importanti vanno conservati a parte, in forma strutturata.
 
+Lo **scratchpad** è un file di appunti in cui il lavoro registra i risultati importanti fuori dalla conversazione, così sopravvivono a un riassunto o a un nuovo contesto. `/compact` riassume la conversazione per liberare spazio, ma i fatti vanno comunque nello scratchpad, perché il riassunto non li garantisce (D5).
+
 ### Temperatura (D4)
 
 La **temperatura** è un parametro che regola **quanto il modello varia** nella scelta delle parole:
@@ -849,7 +857,7 @@ Un **embedding** è la trasformazione di un testo in una **lista di numeri** (un
 
 La **ricerca semantica** usa gli embedding per trovare i testi più simili per **significato** a una domanda, e non solo quelli che contengono le stesse parole (come fa la ricerca per **parole chiave**). Le due tecniche sono complementari: la ricerca per parole chiave è migliore per codici esatti, nomi propri e numeri di pratica; quella semantica per le domande formulate liberamente. Spesso si combinano (**ricerca ibrida**).
 
-Gli embedding si salvano in un **database vettoriale**, ottimizzato per trovare velocemente i vettori più vicini.
+> **Scope:** per l'esame conta il concetto di RAG. Gli embedding model e i database vettoriali (implementazione) sono fuori scope nella guida v1.2.
 
 La **RAG** (Retrieval-Augmented Generation, generazione aumentata dal recupero) mette insieme questi pezzi per far rispondere il modello su documenti che non conosce (manuali aziendali, contratti, procedure):
 
@@ -889,6 +897,14 @@ Buone pratiche: esempi **vari** (non tutti uguali, altrimenti il modello copia d
 ---
 
 ## 7. Architettura e affidabilità
+
+### Il ciclo di risposta: `stop_reason` (D1)
+
+Ogni risposta di Claude dice perché si è fermata nel campo `stop_reason`. Due valori contano. `tool_use`: Claude chiede di eseguire uno strumento; il programma lo esegue, rimanda il risultato nella conversazione con il suo `tool_use_id` e richiama Claude. `end_turn`: Claude ha finito e il programma presenta la risposta. Il ciclo continua finché arriva `end_turn`. Fermarsi perché il testo "sembra concluso", o contare i giri con un numero fisso, sono errori tipici: il controllo si fa sul valore di `stop_reason`.
+
+### Sessioni, resume e fork (D1, D5)
+
+Una sessione è una conversazione con Claude Code che si può riprendere. `--resume <nome>` riprende una sessione con nome dal punto in cui era rimasta. `fork_session` crea una copia indipendente da un punto comune: utile per confrontare due approcci partendo dalla stessa analisi, senza che si contaminino. Riprendere una sessione ha senso se il contesto è ancora valido. Se nel frattempo i file sono cambiati o i risultati degli strumenti sono vecchi, è più affidabile ripartire con un riassunto strutturato che porti con sé i fatti (numeri, identificativi, file modificati).
 
 ### Architettura e componenti (D1)
 

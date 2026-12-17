@@ -1827,7 +1827,7 @@ body.theme-github {
     display: none;
   }
 }
-/* Su mobile il nome esteso lascia il posto alla sigla in data-short (es. "CCA-F") */
+/* Su mobile il nome esteso lascia il posto alla sigla in data-short (es. "CCAR-F") */
 @media (max-width: 760px) {
   .topbar .brand-name[data-short] {
     font-size: 0;

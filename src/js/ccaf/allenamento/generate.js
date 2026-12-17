@@ -38,7 +38,7 @@ export function generate() {
   <section class="forge" aria-live="polite">
     <div>
       <div class="deck" aria-hidden="true">
-        ${[1, 2, 3, 4, 5].map(() => `<div class="deck-card"><span><b>?</b>CCA-F</span></div>`).join("")}
+        ${[1, 2, 3, 4, 5].map(() => `<div class="deck-card"><span><b>?</b>CCAR-F</span></div>`).join("")}
       </div>
       <h1 class="forge-title">Mescolo il mazzo…</h1>
       <div class="forge-ticker" id="ticker">&nbsp;</div>

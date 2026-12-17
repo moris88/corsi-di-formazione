@@ -6,6 +6,8 @@ La certificazione **Claude Certified Architect — Foundations** attesta che uno
 
 Le domande d'esame si basano su scenari realistici del settore: sviluppo di sistemi agentici per l'assistenza clienti, progettazione di pipeline di ricerca multi-agente, integrazione di Claude Code nei processi CI/CD, creazione di strumenti per aumentare la produttività degli sviluppatori ed estrazione di dati strutturati da documenti non strutturati.
 
+> Riferimento: guida d'esame ufficiale v1.2, in vigore da dicembre 2026.
+
 ---
 
 ## Candidato Ideale
@@ -64,13 +66,13 @@ La registrazione e la prenotazione avvengono tramite Anthropic Partner Academy e
 3. Registrati all’esame e completa il pagamento. L’importo mostrato al checkout tiene conto degli eventuali sconti previsti dal tuo livello di partner.
 4. Segui le istruzioni di conferma per creare un account Pearson VUE, quindi accedi per prenotare la sessione d’esame.
 5. Scegli una data disponibile e seleziona la sorveglianza online oppure un centro d’esame Pearson. L’esame è erogato da Pearson VUE.
-6. Puoi annullare o riprogrammare l’esame fino a 24 ore prima dell’appuntamento. Le modifiche effettuate nelle 24 ore precedenti comportano la perdita della quota d’esame.
+6. Per gli esami online (OnVUE) puoi annullare o riprogrammare fino a un'ora prima dell'appuntamento; per i centri d'esame fino a 48 ore prima. Le modifiche successive comportano la perdita della quota d'esame. Il rimborso di un annullamento richiede da 7 a 10 giorni lavorativi; per i pagamenti effettuati tramite Partner Academy prima delle 8 PT del 12 novembre 2026 il rimborso arriva dopo l'annullamento, con qualche giorno in più. Se dopo 10 giorni lavorativi il rimborso non arriva, scrivi a [certifications-support@anthropic.com](mailto:certifications-support@anthropic.com).
 
 ### Regole dell’esame
 
 #### Documento d’identità
 
-Il giorno dell’esame devi presentare un documento d’identità valido, non scaduto, rilasciato da un ente governativo e munito di fotografia. Il nome sul documento deve corrispondere esattamente a quello della registrazione. Per correggere il nome registrato, contatta [certifications-support@anthropic.com](mailto:certifications-support@anthropic.com) prima di prenotare l’esame.
+Il giorno dell’esame devi presentare un documento d’identità valido, non scaduto, rilasciato da un ente governativo e munito di fotografia. Il nome sul documento deve corrispondere esattamente a quello della registrazione. Puoi correggere il nome nel tuo profilo d'esame su Partner Academy prima di confermarlo. Il nome si può modificare una sola volta: il profilo si blocca alla conferma. Per ulteriori modifiche scrivi a [certifications-support@anthropic.com](mailto:certifications-support@anthropic.com). Per i centri d'esame gli aggiornamenti si sincronizzano una volta al giorno: aggiorna il nome almeno 24 ore prima.
 
 #### Misure di accomodamento
 
@@ -316,7 +318,7 @@ Siti di terze parti, non affiliati ad Anthropic: utili per esercitarsi, ma in ca
 
 #### Conoscenze chiave
 
-- Il tool `Task` permette di spawnare subagent; `allowedTools` del coordinator deve includere `"Task"`
+- Il tool `Task` (chiamato `Agent` nella documentazione attuale) permette di spawnare subagent; `allowedTools` del coordinator deve includere `"Task"`
 - Il contesto del subagent deve essere passato esplicitamente nel prompt; non esiste inheritance automatica
 - Configurazione `AgentDefinition`: descrizioni, system prompt, vincoli sui tool
 - Gestione sessioni tramite `fork_session` per esplorare alternative
@@ -427,6 +429,7 @@ Siti di terze parti, non affiliati ad Anthropic: utili per esercitarsi, ma in ca
 - Un numero eccessivo di strumenti per agente (ad esempio 18 invece di 4–5) **riduce** l'affidabilità della selezione degli strumenti.
 - Gli agenti che dispongono di strumenti al di fuori della propria specializzazione tendono a utilizzarli in modo improprio.
 - Accesso limitato agli strumenti (scoped tool access): solo strumenti pertinenti al ruolo, più un insieme ristretto di utility condivise tra ruoli.
+- Strumenti trasversali con ambito ristretto per esigenze ad alta frequenza (es. `verify_fact` per il subagente di sintesi).
 - `tool_choice`: `"auto"`, `"any"` e selezione forzata di uno strumento (`{"type": "tool", "name": "..."}`).
 
 #### Competenze chiave
@@ -435,6 +438,7 @@ Siti di terze parti, non affiliati ad Anthropic: utili per esercitarsi, ma in ca
 - Sostituire strumenti generici con alternative più vincolate (ad esempio, `fetch_url` → `load_document`).
 - Utilizzare `tool_choice: "any"` per garantire una chiamata a uno strumento invece di ottenere una risposta testuale.
 - Forzare l'uso di uno strumento specifico per garantire un determinato ordine di esecuzione.
+- Esporre a un subagente un solo strumento trasversale con contratto stretto, invece di tutto il set del coordinatore, instradando i casi complessi tramite il coordinatore.
 
 ### 2.4 Integrare Server MCP in Claude Code e nei Flussi di Lavoro degli Agenti
 
@@ -555,6 +559,8 @@ Siti di terze parti, non affiliati ad Anthropic: utili per esercitarsi, ma in ca
 - `--output-format json` e `--json-schema` per ottenere output strutturati nei processi CI.
 - CLAUDE.md fornisce il contesto del progetto (standard di testing, criteri di revisione) alle esecuzioni di Claude Code avviate dalla CI.
 - **Isolamento del contesto di sessione**: la stessa sessione che ha generato il codice è generalmente meno efficace nel revisionarlo rispetto a un'istanza indipendente.
+- `--max-turns` e `--max-budget-usd` limitano turni e spesa di un'esecuzione non interattiva; `--system-prompt` e `--append-system-prompt` sostituiscono o estendono il prompt di sistema.
+- `REVIEW.md` nella radice del repository contiene istruzioni valide solo per la revisione del codice, non per le altre attività.
 
 #### Competenze chiave
 
@@ -563,6 +569,7 @@ Siti di terze parti, non affiliati ad Anthropic: utili per esercitarsi, ma in ca
 - Includere i risultati delle revisioni precedenti quando si riesegue l'analisi dopo nuovi commit (segnalando solo i problemi nuovi o non ancora risolti).
 - Documentare in CLAUDE.md gli standard di testing e i fixture disponibili per migliorare la qualità della generazione dei test.
 - Includere nel contesto i file di test esistenti quando si generano nuovi test, per evitare duplicazioni e mantenere uno stile coerente.
+- Impostare limiti di turni e budget, così una run che altrimenti non terminerebbe si ferma da sola.
 
 ---
 

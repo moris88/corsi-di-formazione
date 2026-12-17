@@ -8,7 +8,7 @@ La certificazione **Claude Certified Developer — Foundations** (codice **CCDV-
 
 > **Guida aggiornata.** Questa pagina segue la versione in vigore dal 7 dicembre 2026. Trovi tutte le differenze rispetto alla precedente in [Cosa è cambiato](./studio.html?doc=novita).
 
-Rispetto alla [CCA-F](../ccaf.html), che si concentra sulle decisioni di architettura, la CCDV-F è più vicina al codice: API, SDK, strumenti, MCP, costi e guardrail.
+Rispetto alla [CCAR-F](../ccaf.html), che si concentra sulle decisioni di architettura, la CCDV-F è più vicina al codice: API, SDK, strumenti, MCP, costi e guardrail.
 
 ---
 

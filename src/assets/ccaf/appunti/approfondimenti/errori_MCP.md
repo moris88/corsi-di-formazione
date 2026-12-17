@@ -1,6 +1,6 @@
 # Errori dei tool MCP: progettare risposte che l'agente sa gestire
 
-> Appunti per la certificazione CCA-F (Dominio 2). Spiegano come un tool deve **classificare e restituire gli errori**, **chi deve fare i retry** e come l'agente deve **reagire** a ciascun tipo di errore.
+> Appunti per la certificazione CCAR-F (Dominio 2). Spiegano come un tool deve **classificare e restituire gli errori**, **chi deve fare i retry** e come l'agente deve **reagire** a ciascun tipo di errore.
 >
 > ⚠️ I nomi dei campi come `errorCategory` o `isRetryable` non sono uno standard del protocollo: sono convenzioni di progettazione che compaiono spesso nelle domande. Lo standard MCP definisce solo il flag `isError` nel risultato del tool.
 

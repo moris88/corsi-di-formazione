@@ -1,6 +1,6 @@
 # Claude Code: file di configurazione, memoria e contesto
 
-> Appunti per la certificazione CCA-F. Spiegano **cosa** viene caricato, **quando** e **da quale livello** (globale aziendale, personale, team, locale), e quali chiavi accetta ogni file.
+> Appunti per la certificazione CCAR-F. Spiegano **cosa** viene caricato, **quando** e **da quale livello** (globale aziendale, personale, team, locale), e quali chiavi accetta ogni file.
 >
 > ⚠️ Claude Code si aggiorna spesso e alcune chiavi possono cambiare tra una versione e l'altra. Per l'elenco completo e aggiornato fa fede la documentazione ufficiale: **docs.claude.com → Claude Code**.
 

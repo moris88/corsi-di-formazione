@@ -70,7 +70,7 @@ const escapeHtml = (text) =>
 // Banner delle home dalle variabili d'ambiente (es. impostate su Vercel): una coppia titolo/contenuto per certificazione.
 // Senza titolo il banner di quella home è rimosso.
 const BANNERS = [
-  { title: "BANNER_CCAF_TITLE", content: "BANNER_CCAF_CONTENT" }, // CCA-F
+  { title: "BANNER_CCAF_TITLE", content: "BANNER_CCAF_CONTENT" }, // CCAR-F
   { title: "BANNER_CCDVF_TITLE", content: "BANNER_CCDVF_CONTENT" }, // CCDV-F
   { title: "BANNER_GH900_TITLE", content: "BANNER_GH900_CONTENT" }, // GH-900
 ];

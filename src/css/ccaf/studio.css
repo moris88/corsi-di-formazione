@@ -811,3 +811,29 @@ mark.search-hit {
     display: none;
   }
 }
+
+/* Invito al test d'ingresso in testa alla guida d'esame */
+.entrance-test {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  background: var(--primary-pale);
+}
+
+.entrance-test p {
+  margin: 0;
+  flex: 1 1 320px;
+}
+
+/* Il pulsante mantiene lo stile di .button (testo bianco su coral, anche in hover e nel tema scuro) */
+.article-content a.button,
+.article-content a.button:hover {
+  color: #fff;
+  text-decoration: none;
+}

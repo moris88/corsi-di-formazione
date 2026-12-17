@@ -18,7 +18,7 @@ export function loadFormatGuide() {
 
 // Prompt suggerito per far generare all'IA una banca quesiti importabile.
 // Il modello è in inglese come le banche ufficiali; il parser accetta sia "Question" sia "Domanda".
-export const AI_PROMPT = `Genera una banca quesiti per la simulazione dell'esame "Claude Certified Architect — Foundations" (CCA-F) di Anthropic. Il file verrà importato in un simulatore che lo legge in modo automatico: rispetta il formato alla lettera.
+export const AI_PROMPT = `Genera una banca quesiti per la simulazione dell'esame "Claude Certified Architect — Foundations" (CCAR-F) di Anthropic. Il file verrà importato in un simulatore che lo legge in modo automatico: rispetta il formato alla lettera.
 
 LIVELLO RICHIESTO: avanzato
 (Prima di inviare, sostituisci "avanzato" con uno tra: facile, medio, difficile, avanzato, inferno.)
@@ -66,12 +66,12 @@ Un file Markdown scaricabile con estensione .md (es. ccaf-test-avanzato.md) che 
 MODELLO DA SEGUIRE:
 
 ---
-title: "CCA-F Practice Test – Advanced"
+title: "CCAR-F Practice Test – Advanced"
 duration_minutes: 120
 difficulty: avanzato
 ---
 
-# CCA-F Practice Test – Advanced
+# CCAR-F Practice Test – Advanced
 
 ## Scenario: Customer Support Resolution Agent
 

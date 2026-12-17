@@ -260,7 +260,7 @@ export const documents = [
   },
   {
     id: "official-pdf",
-    title: "Guida ufficiale in italiano · PDF",
+    title: "Guida d’esame v1.2 in italiano · PDF (traduzione non ufficiale)",
     group: "Riferimenti",
     path: "../../assets/ccaf/instructor_CCAF-Exam-Guide_it.pdf",
     description: "Manuale ufficiale in formato PDF.",

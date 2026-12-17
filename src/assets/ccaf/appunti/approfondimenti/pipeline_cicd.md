@@ -1,6 +1,6 @@
 # Claude Code nelle pipeline CI/CD
 
-> Appunti per la certificazione CCA-F (Dominio 3, con collegamenti a D1, D4 e D5). Spiegano **come far girare Claude Code senza nessuno davanti**: da riga di comando in qualunque pipeline, con GitHub Actions e con GitLab CI/CD.
+> Appunti per la certificazione CCAR-F (Dominio 3, con collegamenti a D1, D4 e D5). Spiegano **come far girare Claude Code senza nessuno davanti**: da riga di comando in qualunque pipeline, con GitHub Actions e con GitLab CI/CD.
 >
 > ⚠️ Flag, input delle action e versioni cambiano spesso. Fa fede la documentazione ufficiale: **code.claude.com → Run Claude Code programmatically**, **GitHub Actions** e **GitLab CI/CD** (verificata a novembre 2026). All'esame vale la guida d'esame.
 

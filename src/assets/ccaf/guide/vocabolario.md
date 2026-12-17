@@ -12,11 +12,17 @@ Glossario dei termini tecnici che servono per l'esame, in ordine alfabetico. Ogn
 
 **`AGENTS.md`** (D3): file con istruzioni per agenti di programmazione in generale. Claude lo legge solo se manca `CLAUDE.md`; si può importare dentro `CLAUDE.md`.
 
+**`allowed-tools`** (D3): campo del frontmatter di una skill che limita gli strumenti utilizzabili mentre la skill è in esecuzione.
+
+**`--append-system-prompt`** (D3): flag della CLI che aggiunge istruzioni al prompt di sistema, lasciando quello predefinito. Con `--system-prompt` lo sostituisce.
+
 **Applicazione programmatica** (D1): far rispettare una regola con codice che blocca l'azione, invece di affidarsi alle istruzioni. È deterministica.
 
 **Applicazione basata sul prompt** (D1): far rispettare una regola scrivendola nelle istruzioni. È probabilistica: non garantita.
 
 **Approvazione** (D2, D3): la conferma che Claude Code chiede prima di eseguire certe operazioni o usare server MCP definiti nel progetto.
+
+**`argument-hint`** (D3): campo del frontmatter di una skill che suggerisce il parametro atteso, mostrato quando la skill viene invocata senza argomenti.
 
 **Auto** (D2): il valore predefinito di `tool_choice`: Claude decide se usare uno strumento o rispondere con testo. Non garantisce alcuna chiamata.
 
@@ -54,6 +60,8 @@ Glossario dei termini tecnici che servono per l'esame, in ordine alfabetico. Ogn
 
 **Contesto** (D5): tutto ciò che Claude ha davanti in un dato momento: messaggi, risultati degli strumenti, istruzioni.
 
+**`context: fork`** (D3): campo del frontmatter di una skill che la esegue in un contesto di subagente isolato, così il suo output non riempie la conversazione principale.
+
 **Convalida** (D2, D4): il controllo di un dato, in codice, rispetto a regole. Può essere dello schema (forma) o semantica (significato).
 
 **Convalida semantica** (D4): controllo del significato dei dati, per esempio che una somma torni. Va scritto nel codice.
@@ -82,6 +90,8 @@ Glossario dei termini tecnici che servono per l'esame, in ordine alfabetico. Ogn
 
 **Enum** (D4): un elenco chiuso di valori ammessi per un campo, per esempio `"sì"`, `"no"`, `"unclear"`.
 
+**`errorCategory`** (D2, D5): campo di un errore strutturato che classifica il problema: transitorio, di validazione, di permesso o di regola di business.
+
 **Escalation** (D5): passaggio di un caso a un operatore umano.
 
 **Errore business** (D2): errore dovuto a una regola di policy, per esempio un importo oltre il limite. Non si risolve riprovando.
@@ -104,6 +114,8 @@ Glossario dei termini tecnici che servono per l'esame, in ordine alfabetico. Ogn
 
 **`--fork-session`** (D1): flag di Claude Code che crea un ramo con un nuovo ID per provare una strategia diversa partendo dalla stessa base.
 
+**`fork_session`** (D1, D5): operazione che crea una copia indipendente di una sessione da un punto comune, per esplorare approcci diversi senza che si contaminino.
+
 **Frontmatter** (D3): il blocco iniziale, tra trattini, di un file di skill o di subagente, con i campi che ne regolano il comportamento.
 
 ---
@@ -122,6 +134,10 @@ Glossario dei termini tecnici che servono per l'esame, in ordine alfabetico. Ogn
 
 **Iniezione dinamica** (D3): comando inserito in una skill con il punto esclamativo, eseguito prima che il testo arrivi a Claude.
 
+**`isError`** (D2): indicazione che il risultato di uno strumento è un errore, così l'agente lo gestisce come tale.
+
+**`isRetryable`** (D2, D5): campo di un errore che dice se ripetere la richiesta ha senso.
+
 **Iterativo** (D3): approccio di affinamento per tentativi successivi.
 
 ---
@@ -135,6 +151,10 @@ Glossario dei termini tecnici che servono per l'esame, in ordine alfabetico. Ogn
 ---
 
 ## M
+
+**`--max-budget-usd`** (D3): flag della CLI che limita la spesa di un'esecuzione non interattiva: alla soglia Claude Code si ferma.
+
+**`--max-turns`** (D3): flag della CLI che limita il numero di turni agentici di un'esecuzione non interattiva, per evitare cicli senza fine.
 
 **`max_tokens`** (D5): limite massimo di lunghezza della risposta. Se viene raggiunto, il testo si interrompe.
 
@@ -194,6 +214,10 @@ Glossario dei termini tecnici che servono per l'esame, in ordine alfabetico. Ogn
 
 **Regole per percorso** (D3): file in `.claude/rules/` che si applicano solo a determinati file, indicati con `paths:`.
 
+**`--resume`** (D1, D5): flag della CLI (`--resume <nome>`) che riprende una sessione con nome dal punto in cui era rimasta.
+
+**`REVIEW.md`** (D3): file nella radice del repository con istruzioni valide solo per la revisione del codice, non per le altre attività.
+
 **Riprovare** (D2, D4): inviare di nuovo una richiesta che è fallita. Ha senso solo se il problema è temporaneo o correggibile.
 
 **`role: "system"`** (D5): messaggio di istruzioni inserito nella conversazione, usato per cambiare le istruzioni senza invalidare il ragionamento.
@@ -249,6 +273,8 @@ Glossario dei termini tecnici che servono per l'esame, in ordine alfabetico. Ogn
 ---
 
 ## V
+
+**`verify_fact`** (D2): esempio di strumento trasversale a ambito ristretto: una verifica puntuale di un fatto, concessa al subagente di sintesi.
 
 **Vuoto vs errore** (D2, D5): distinzione essenziale tra "ho cercato e non c'è niente" (risultato vuoto, stato `200`) e "non sono riuscito a cercare" (errore, per esempio `503` o timeout).
 

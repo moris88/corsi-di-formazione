@@ -1,0 +1,142 @@
+/* Stili di pages/ccaf/test-ingresso.html: importa prima gli stili condivisi, poi quelli specifici della pagina */
+@import "../style.css";
+
+.entry-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.entry-card {
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.entry-card h1 {
+  margin-top: 0;
+}
+
+.entry-rules {
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.entry-meter {
+  width: 100%;
+  height: 8px;
+  margin-bottom: 12px;
+  accent-color: var(--primary);
+}
+
+.entry-count {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.entry-options {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.entry-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.entry-option:hover {
+  border-color: var(--primary);
+}
+
+.entry-option[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-pale);
+}
+
+.entry-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 700;
+  border: 1px solid currentColor;
+}
+
+.entry-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.entry-score {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.entry-verdict {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border-left: 4px solid;
+}
+
+.entry-verdict.is-ok {
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+
+.entry-verdict.is-review {
+  border-color: var(--primary);
+  background: var(--primary-pale);
+}
+
+.entry-sections {
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+.entry-wrong {
+  padding-left: 20px;
+}
+
+.entry-wrong li {
+  margin-bottom: 22px;
+}
+
+.entry-wrong-q {
+  margin-bottom: 6px;
+}
+
+.entry-bad {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.entry-good {
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+.entry-explain {
+  opacity: 0.85;
+}
