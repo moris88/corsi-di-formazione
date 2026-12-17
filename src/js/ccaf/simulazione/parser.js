@@ -133,6 +133,23 @@ export function parseQuestionBank(markdown) {
   return { questions: parsed, title, durationMinutes, difficulty };
 }
 
+// File unico con sezioni "## Difficoltà: <livello>": ogni sezione è letta come una banca a sé.
+// Restituisce { facile: [domande], medio: [domande], ... }
+export function parseDifficultyBank(markdown) {
+  const source = String(markdown)
+    .replace(/^\uFEFF/, "")
+    .replace(/\r/g, "");
+  const headings = [...source.matchAll(/^##\s+Difficoltà:\s*(\w+)\s*$/gim)];
+  if (headings.length === 0) throw new Error("Nel file non è stata trovata alcuna sezione di difficoltà.");
+  const sections = {};
+  headings.forEach((heading, index) => {
+    const end = headings[index + 1]?.index ?? source.length;
+    const level = heading[1].toLowerCase();
+    sections[level] = parseQuestionBank(source.slice(heading.index + heading[0].length, end)).questions;
+  });
+  return sections;
+}
+
 export function hashSource(source) {
   let hash = 2166136261;
   for (let index = 0; index < source.length; index++) {

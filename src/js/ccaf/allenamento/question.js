@@ -55,7 +55,7 @@ export function renderQuestion() {
     ${progress}
     <div class="question-meta">
       <div class="scenario-chip" title="${escapeHtml(q.scenario)}">${escapeHtml(q.scenario)}</div>
-      <span class="source-tag">Test ${q.test} · domanda ${q.id}${q.difficulty && q.difficulty !== "inferno" ? ` · ${DIFFICULTY_LABELS[q.difficulty]}` : ""}</span>${q.difficulty === "inferno" ? `<span class="inferno-badge">🔥 Domanda inferno</span>` : ""}
+      <span class="source-tag">Domanda ${q.id}${q.difficulty && q.difficulty !== "inferno" ? ` · ${DIFFICULTY_LABELS[q.difficulty]}` : ""}</span>${q.difficulty === "inferno" ? `<span class="inferno-badge">🔥 Domanda inferno</span>` : ""}
     </div>
     <h1 class="question-heading" id="question-title">Domanda ${session.index + 1}${session.marathon ? "" : `<span>di ${total}</span>`}</h1>
     ${q.context ? `<div class="scenario-context">${markdownToHtml(q.context)}</div>` : ""}<div class="question-prompt">${markdownToHtml(q.prompt)}</div>

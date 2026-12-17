@@ -159,7 +159,8 @@ export function renderStats() {
         ? `<h2>Sbagliate più spesso</h2><div class="wrong-list">${missed
             .map((g) => {
               const q = questionByKey.get(g.key);
-              const label = q ? `T${q.test} · Q${q.id}` : g.key;
+              // Le risposte salvate prima del file unico hanno chiave "test-domanda"
+              const label = q ? `Domanda ${q.id}` : g.key.replace(/^(\d+)-(\d+)$/, "Test $1 · domanda $2");
               const text = q ? `${escapeHtml(q.prompt.replace(/[`*_>#]/g, "").slice(0, 140))}…` : "";
               return `<div class="missed-row"><span class="review-status wrong">${label}</span><span class="review-summary-text">${text}</span><strong class="missed-count">${g.total}×</strong></div>`;
             })

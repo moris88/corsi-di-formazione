@@ -1,12 +1,19 @@
-import { DIFFICULTIES, TEST_DIFFICULTY } from "./constants.js";
+import { DIFFICULTIES } from "./constants.js";
 
-// Stesso formato accettato da simulazione.html
-export function parseQuestionBank(markdown, testNumber) {
+// Legge il file unico con sezioni "## Difficoltà: <livello>": ogni sezione è analizzata a parte,
+// così le spiegazioni non si mescolano con l'intestazione della sezione successiva
+export function parseQuestionBank(markdown) {
   const source = String(markdown).replace(/^﻿/, "").replace(/\r/g, "");
-  const frontmatter = source.match(/^---\s*\n([\s\S]*?)\n---\s*(?:\n|$)/);
-  const body = frontmatter ? source.slice(frontmatter[0].length) : source;
-  const declared = frontmatter?.[1].match(/^difficulty:\s*["']?(\w+)["']?\s*$/im)?.[1].toLowerCase();
-  const difficulty = DIFFICULTIES.includes(declared) ? declared : TEST_DIFFICULTY[testNumber] || "";
+  const body = source.replace(/^---\s*\n[\s\S]*?\n---\s*(?:\n|$)/, "");
+  const headings = [...body.matchAll(/^##\s+Difficoltà:\s*(\w+)\s*$/gim)];
+  return headings.flatMap((heading, index) => {
+    const end = headings[index + 1]?.index ?? body.length;
+    const level = heading[1].toLowerCase();
+    return parseSection(body.slice(heading.index + heading[0].length, end), DIFFICULTIES.includes(level) ? level : "");
+  });
+}
+
+function parseSection(body, difficulty) {
   const parsed = [];
   let scenario = "Scenario generale";
   let current = null;
@@ -14,8 +21,7 @@ export function parseQuestionBank(markdown, testNumber) {
   const finish = () => {
     if (current && current.options.length === 4 && current.correctLetter) {
       parsed.push({
-        key: `${testNumber}-${current.id}`,
-        test: testNumber,
+        key: current.id,
         difficulty,
         id: Number(current.id),
         scenario,

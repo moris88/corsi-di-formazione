@@ -4,24 +4,27 @@ import { shuffle } from "../../utils.js";
 import { renderExam } from "./render/exam.js";
 import { renderResults } from "./render/results.js";
 import { recordResult } from "./scoring.js";
-import { announce, BUILTIN_TESTS, state, timedMode } from "./state.js";
+import { announce, SIMULATION_FILE, state, timedMode } from "./state.js";
 import { safeStorageRemove, safeStorageSet } from "./storage.js";
 
 export function beginExam() {
   if (!state.sourceReady || state.questionBank.length === 0) return;
-  const shuffledQuestions = shuffle(state.questionBank);
+  // Le domande sono quelle estratte dall'animazione di sorteggio
+  if (!state.draw) return;
+  const { draw } = state;
+  state.draw = null;
+  state.totalQuestions = draw.questions.length;
   state.exam = {
     status: "active",
     sourceFingerprint: state.sourceFingerprint,
-    // Da dove ricaricare le domande alla riapertura della pagina (anche se nel frattempo è selezionato un altro test)
-    source: BUILTIN_TESTS.some((test) => test.file === state.selectedPreset)
-      ? { file: state.selectedPreset }
-      : { raw: state.currentSource.raw, name: state.currentSource.name },
+    // Da dove ricaricare la banca alla riapertura della pagina
+    source: { file: SIMULATION_FILE, difficulty: state.difficulty },
+    scenarios: draw.scenarios,
     startedAt: Date.now(),
     deadline: timedMode ? Date.now() + state.testDurationMinutes * 60 * 1000 : null,
     index: 0,
     notes: "",
-    order: shuffledQuestions.map((question) => ({
+    order: draw.questions.map((question) => ({
       id: question.id,
       optionOrder: shuffle(question.options.map((option) => option.letter)),
       answer: null,

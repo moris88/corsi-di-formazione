@@ -1,5 +1,23 @@
 // Archiviazione locale: sessione in corso e storico degli esiti
-import { HISTORY_KEY, STORAGE_KEY, state } from "./state.js";
+import { DIFFICULTY_KEY, DIFFICULTY_LEVELS, HISTORY_KEY, STORAGE_KEY, state } from "./state.js";
+
+// Ultimo livello scelto dall'utente, se ancora valido
+export function loadDifficulty() {
+  try {
+    const level = localStorage.getItem(DIFFICULTY_KEY);
+    return DIFFICULTY_LEVELS.includes(level) ? level : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveDifficulty(level) {
+  try {
+    localStorage.setItem(DIFFICULTY_KEY, level);
+  } catch {
+    /* La simulazione resta utilizzabile anche senza archiviazione locale. */
+  }
+}
 
 export function safeStorageGet() {
   try {

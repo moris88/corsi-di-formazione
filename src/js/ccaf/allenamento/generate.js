@@ -63,11 +63,11 @@ export function generate() {
     drawn.forEach((item, i) => {
       setTimeout(() => {
         const q = item.question;
-        ticker.textContent = `T${q.test} · Q${q.id} — ${q.scenario}`;
+        ticker.textContent = `Domanda ${q.id} — ${q.scenario}`;
         bar.style.width = `${((i + 1) / drawn.length) * 100}%`;
         if (i < 60) {
           const chip = document.createElement("i");
-          chip.textContent = `T${q.test}·${q.id}`;
+          chip.textContent = `#${q.id}`;
           drawnBox.appendChild(chip);
         }
         if (i === drawn.length - 1) {

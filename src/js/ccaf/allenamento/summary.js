@@ -40,7 +40,7 @@ export function renderSummary() {
             .map((it) => {
               const q = it.question;
               const right = q.options.find((o) => o.letter === q.correctLetter);
-              return `<details class="review-entry"><summary><span class="review-status wrong">T${q.test} · Q${q.id}${it.timedOut ? " · tempo scaduto" : ""}</span><span class="review-summary-text">${escapeHtml(q.prompt.replace(/[`*_>#]/g, "").slice(0, 160))}…</span></summary><div class="review-body"><div class="scenario-chip">${escapeHtml(q.scenario)}</div>${q.context ? `<div class="scenario-context">${markdownToHtml(q.context)}</div>` : ""}<div class="review-question">${markdownToHtml(q.prompt)}</div><div class="review-choice correct"><strong>Corretta:</strong> ${inlineMarkdown(right.text)}</div></div></details>`;
+              return `<details class="review-entry"><summary><span class="review-status wrong">Domanda ${q.id}${it.timedOut ? " · tempo scaduto" : ""}</span><span class="review-summary-text">${escapeHtml(q.prompt.replace(/[`*_>#]/g, "").slice(0, 160))}…</span></summary><div class="review-body"><div class="scenario-chip">${escapeHtml(q.scenario)}</div>${q.context ? `<div class="scenario-context">${markdownToHtml(q.context)}</div>` : ""}<div class="review-question">${markdownToHtml(q.prompt)}</div><div class="review-choice correct"><strong>Corretta:</strong> ${inlineMarkdown(right.text)}</div></div></details>`;
             })
             .join("")}</div>`
         : ""

@@ -1435,6 +1435,111 @@ body.exam-focus .topbar {
 }
 
 /* Overlay a tutto schermo, sopra anche all'header, mostrato dopo "Inizia la prova" */
+/* Sorteggio degli scenari prima della prova (drawAnimation.js) */
+.scenario-draw-list {
+  display: grid;
+  gap: 0.5rem;
+  min-width: min(360px, 80vw);
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scenario-draw-list li {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: left;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.scenario-draw-list li.is-spinning {
+  border-color: var(--primary);
+  background: var(--primary-pale);
+}
+
+.scenario-draw-list li.is-chosen {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  transform: scale(1.02);
+}
+
+.scenario-draw-list li.is-out {
+  opacity: 0.35;
+}
+
+.scenario-draw-note {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Riepilogo della prova sorteggiata, prima di iniziare (drawSummary.js) */
+.draw-summary {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: auto;
+  background: rgba(20, 20, 20, 0.6);
+}
+
+.draw-summary-card {
+  width: min(760px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.draw-summary-title {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.draw-summary-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.draw-summary-scenarios li {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.draw-summary-card h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.bank-stats-total th,
+.bank-stats-total td {
+  font-weight: 600;
+}
+
+.draw-summary-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
 .exam-launch {
   position: fixed;
   z-index: 100;
