@@ -829,19 +829,18 @@ Varied phrases without the principle still push empathy into neutral replies. Re
 
 You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.
 
-A developer pastes a screenshot of a broken UI layout into Claude Code and asks for a fix. The bug appears only at a viewport width of 768px, and the component spans three files with styles in a separate CSS module. Is this a reasonable workflow, and how should it be done?
+A team wants Claude Code never to run `rm -rf` on the project, even when a developer asks for it explicitly. A line in CLAUDE.md asking Claude not to do it has already failed once. What is the most reliable control?
 
-- **A.** Yes, but only through an MCP server for image analysis, since Claude Code itself handles text in the terminal.
-- **B.** Yes: paste the screenshot and let Claude search for the component, without mentioning the viewport width.
-- **C.** Yes: Claude Code accepts images; pairing the screenshot with the relevant component files gives the best context.
-- **D.** No: image input is available only through the API, so in Claude Code the developer should describe the layout.
+- **A.** Add a stronger sentence to CLAUDE.md, in capital letters, forbidding `rm -rf`.
+- **B.** Put the rule in the system prompt of every custom slash command.
+- **C.** Configure a `PreToolUse` hook on Bash that inspects the command and blocks it with exit code 2 when it matches `rm -rf`.
+- **D.** Ask developers to review every command before pressing enter, and warn them in the onboarding document.
 
 #### Correct answer to Question 44: C
 
-Claude Code accepts images, and the bug lives in three files plus a CSS module at one viewport: the screenshot with the viewport width and the component files gives the needed context.
+A `PreToolUse` hook runs before the tool call and can block it deterministically. Exit code 2 stops the call and returns the message to Claude, while an instruction in a prompt is only followed probabilistically.
 
-Without the 768px width Claude may not reproduce the bug. No MCP server is needed for images. Image input is not limited to the API.
-
+Stronger wording and extra prompts remain probabilistic. Relying on developers to review each command is a manual control that fails under pressure.
 ## Scenario: Multi-Agent Research System
 
 ### Question 45

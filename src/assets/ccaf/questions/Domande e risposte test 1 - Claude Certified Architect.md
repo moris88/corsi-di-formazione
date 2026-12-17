@@ -505,7 +505,7 @@ The shared file contains only the placeholder, while the secret stays in the env
 
 You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.
 
-A team wants to connect Claude to a remote MCP server on the internet that requires OAuth authentication. Which transport should be used?
+A team wants to connect Claude to a remote MCP server on the internet, reachable over the network rather than running on the same machine. Which transport should be used?
 
 - **A.** `stdio`
 - **B.** `sse`
@@ -514,7 +514,7 @@ A team wants to connect Claude to a remote MCP server on the internet that requi
 
 #### Correct answer to question 30: D
 
-Among remote transports, `http` (streamable-http) is the only one that supports OAuth.
+For a remote server, `http` (streamable HTTP) is the transport to use; `stdio` runs a local process, and `sse` is the older remote transport that streamable HTTP replaces.
 
 ## Scenario: Developer Productivity with Claude
 

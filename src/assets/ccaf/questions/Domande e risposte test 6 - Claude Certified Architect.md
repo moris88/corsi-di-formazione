@@ -202,19 +202,18 @@ Evidence does not replace validation or type checks. A model can still quote tex
 
 You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.
 
-Your CI review prompt has 3,500 tokens of static guidelines followed by the PR diff, and about 400 PRs run per day. Reviews block merging and must stay synchronous. The guidelines change about once a month, and finance asks for the change that cuts cost most directly without altering review quality. Which change is it?
+Your team runs Claude Code in CI to review pull requests. Some review rules should apply only to the pipeline, and must not change how developers use Claude Code locally. The project's general conventions, however, must apply everywhere. Where should the review-only instructions go?
 
-- **A.** Move the guidelines into the system prompt and the diff into the user message, without any other change.
-- **B.** Put the diff first and the guidelines last, so the most important, PR-specific content is at the start of the prompt.
-- **C.** Put the static guidelines first and enable prompt caching on that prefix, with the variable PR diff placed after it.
-- **D.** Submit the reviews through the Batches API, since hundreds of PRs per day qualify as a high-volume workload.
+- **A.** In the system prompt of every developer's local session, so that reviews and local work stay consistent.
+- **B.** Inside CLAUDE.md at the project root, next to the general conventions, so every run reads them.
+- **C.** In a `REVIEW.md` file at the repository root, while the general conventions stay in CLAUDE.md.
+- **D.** Hard-coded in the review script, so the instructions never reach developers.
 
 #### Correct answer to Question 11: C
 
-With 400 synchronous reviews a day and guidelines that change monthly, a cached static prefix followed by the diff cuts cost directly without changing review quality.
+`REVIEW.md` holds instructions that apply only to code review, so they do not change ordinary work. CLAUDE.md keeps the conventions that apply everywhere.
 
-Moving guidelines to the system prompt without caching still pays for them every time. Diff-first ordering breaks the stable prefix. Batches do not fit reviews that block merging.
-
+Putting review rules in CLAUDE.md mixes them into every session. A local system prompt changes developers' work without any review purpose. Hard-coding the rules hides them from the team and from maintenance.
 ## Scenario: Developer Productivity with Claude
 
 ### Question 12

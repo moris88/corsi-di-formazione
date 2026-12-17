@@ -59,6 +59,10 @@ export const BUILTIN_TESTS = [
     file: "../../assets/ccaf/questions/Domande e risposte test 13 - Claude Certified Architect.md",
     label: "Test 13 EN · Inferno",
   },
+  {
+    file: "../../assets/ccaf/questions/Domande e risposte test 14 - Claude Certified Architect.md",
+    label: "Test 14 EN · Inferno",
+  },
 ];
 
 // Badge della difficoltà come nella legenda del popup; i test importati sono sempre "Custom"

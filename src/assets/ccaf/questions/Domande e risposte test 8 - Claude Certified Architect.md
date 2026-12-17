@@ -126,19 +126,18 @@ The history is the right source, but presenting a plausible reason as intent hid
 
 You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.
 
-A customer sends a photo of a damaged product. The agent replies that it cannot view images and asks for a description, although the model and your deployment support image input. In the logs, the harness stores uploads in object storage and adds the file name and URL to the user message. Damage claims require photo evidence. What is the likely fix?
+A support agent receives a refund request for order 48213. The process_refund tool returns a plain text message, "Error", without any detail. The agent apologizes, says it cannot find the order, and then tells the customer that the refund is pending. Which fix is most likely to prevent this behavior?
 
-- **A.** Pass images to the model as image content blocks (not file names or links) and explain their use.
-- **B.** Pass images to the model as image content blocks, after resizing them to small thumbnails to reduce token cost.
-- **C.** Upload the photo to storage and include its URL in the user message, so the model can open and inspect it.
-- **D.** Convert the image to base64 text and insert it inside the user message, so the model receives the raw image data.
+- **A.** Return structured errors from the tool (a category, the cause and an `isRetryable` flag), and instruct the agent to escalate when the error is not retryable instead of promising an outcome.
+- **B.** Retry process_refund in a loop until it succeeds, without changing the tool or the agent's instructions.
+- **C.** Instruct the agent to always tell the customer that the refund is pending, so the customer is never left without an answer.
+- **D.** Remove process_refund and let the agent write refunds directly into the order database.
 
 #### Correct answer to Question 7: A
 
-The harness sends file names and URLs, which the model cannot open: passing the photo as an image content block lets the model see the damage that the claim requires.
+A plain "Error" hides the cause, so the agent invents an outcome. Structured errors let the agent retry only when the error is retryable and otherwise escalate, with the customer never promised a result the system did not produce.
 
-Thumbnails can hide the damage that the claim must prove; pass the image at a useful resolution. A URL or base64 in the text is not an image block. A description service loses detail.
-
+Blind retries repeat the failure without a cause. Promising a pending refund is the behavior to avoid. Writing directly to the database bypasses the controls the tool enforces.
 ## Scenario: Code Generation with Claude Code
 
 ### Question 8

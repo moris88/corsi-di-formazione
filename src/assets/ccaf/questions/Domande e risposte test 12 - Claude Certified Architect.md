@@ -316,19 +316,18 @@ Every 8 or 12 hours allows 32 or 36 hours in the worst case. A daily batch allow
 
 You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.
 
-Two automations share a long, identical set of instructions: (a) a review of every PR, about 300 a day, which developers wait for before merging; (b) a weekly audit of the whole repository for technical debt, read on Monday. Finance wants the largest saving that does not slow developers down. How should you optimize cost?
+A CI job runs Claude Code to fix a failing test. In some runs the agent loops for hours, and the cost grows without limit. The team wants a hard cap on the number of agentic turns and on the spend of each run. Which command-line options achieve this?
 
-- **A.** Keep (a) synchronous without caching, since every PR is different, and run (b) with the Batches API.
-- **B.** Use synchronous calls for both and enable prompt caching on both, since caching gives savings comparable to the Batches API.
-- **C.** Keep (a) synchronous, possibly using prompt caching for the shared instructions, and run (b) with the Batches API, since nobody is waiting for it.
-- **D.** Run (a) with the Batches API only for PRs labeled low priority, and (b) synchronously over the weekend when traffic is low.
+- **A.** `--append-system-prompt` with the cost limit written in the prompt.
+- **B.** `--output-format json` and `--resume` to keep a log of each run.
+- **C.** `--max-turns` with a value, and `--max-budget-usd` with a value.
+- **D.** `--system-prompt` with a note telling the agent to stop after ten steps.
 
 #### Correct answer to Question 17: C
 
-The PR review must stay synchronous, but its shared instructions can be cached; the weekly audit, which nobody waits for, gets batch pricing.
+`--max-turns` and `--max-budget-usd` are enforced by the tool itself, so they hold even when the model ignores a written limit.
 
-Skipping caching on (a) misses the saving on instructions repeated 300 times a day. Caching alone on (b) forgoes batch pricing. Batching low-priority PRs still delays developers.
-
+Limits written in a prompt are only requests the model may ignore. A log records what happened but does not stop spending. A note in the system prompt has the same weakness as a written limit.
 ## Scenario: Developer Productivity with Claude
 
 ### Question 18

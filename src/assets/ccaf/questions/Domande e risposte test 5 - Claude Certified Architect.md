@@ -696,19 +696,18 @@ Re-reading all 30 services discards valid analysis and wastes time before Friday
 
 You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.
 
-A support agent sends the same 4,000-token system prompt with policy and tool definitions on every request; conversations average 12 turns, at 40,000 conversations a day. Cost and time to first token are 30% over budget. Legal requires the full policy text to be available on every turn, and conversations are live chats. Which optimization most directly reduces both without changing behavior?
+A support agent resumes a conversation the next morning, after the refund policy was updated overnight. The session history still contains answers based on the old policy, and the team wants the agent to apply the new rules without starting over. What is the best approach?
 
-- **A.** Use prompt caching on the stable prefix (system prompt and tool definitions), so later requests reuse it.
-- **B.** Shorten the policy to 500 tokens by removing rarely used sections, which cuts both cost and latency per request.
-- **C.** Move the policy into a tool the agent calls when it needs it, so the system prompt sent on each turn is smaller.
-- **D.** Use the Message Batches API for the conversations, which costs less per token than synchronous requests.
+- **A.** Resume the same session with `--resume`, and tell the agent exactly which policy sections changed, so it re-checks only the affected answers.
+- **B.** Start a new session with an empty history, and ask the customer to repeat the whole request.
+- **C.** Keep resuming the session unchanged, since the agent will notice the new policy from the tool results.
+- **D.** Use the Message Batches API to reprocess every past conversation overnight, then send the customers the results.
 
 #### Correct answer to Question 37: A
 
-The 4,000-token prefix is identical on every turn of live chats: caching it cuts cost and time to first token, with the full policy still present on every turn.
+A resumed session keeps its history, so the agent must be told what changed. A targeted notice makes it re-check only the affected answers, which is cheaper and more reliable than a full restart.
 
-Shortening the policy breaks the legal requirement. Moving it behind a tool changes when it is seen. Batches do not fit live chats.
-
+Starting over loses the case context. Relying on tool results to reveal a policy change is not reliable. Batches do not fit a live customer conversation.
 ## Scenario: Code Generation with Claude Code
 
 ### Question 38
