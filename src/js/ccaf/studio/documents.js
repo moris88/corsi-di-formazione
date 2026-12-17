@@ -9,6 +9,14 @@ export const documents = [
     index: "00",
   },
   {
+    id: "novita-v1-2",
+    title: "Novità della guida v1.2",
+    group: "Orientamento",
+    path: "../../assets/ccaf/guide/novita_v1.2.md",
+    description: "Cosa cambia nella guida d'esame v1.2 (dicembre 2026) e cosa è stato aggiornato nel sito.",
+    index: "N1",
+  },
+  {
     id: "prerequisiti",
     title: "Prerequisiti tecnici · Il pre-corso",
     group: "Orientamento",
